@@ -35,10 +35,11 @@ create table reservations (
     trip_id int not NULL,
     passenger_id int not NULL,
     seats_reserved int not null,
-    status VARCHAR(20) not null DEFAULT "en attente", -- ila m3tetx status par defaut itds pending
-    Foreign key (trip_id) REFERENCES trips(id),
+    status ENUM('en_attente','confirmée','annulée') not NULL DEFAULT 'en_attente',    Foreign key (trip_id) REFERENCES trips(id),
     Foreign Key (passenger_id) REFERENCES users(id)
 );
+
+
 
 
 
