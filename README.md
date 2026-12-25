@@ -66,6 +66,4 @@ Les mots de passe sont hachés (`password_hash`) en base de données.
 
 - Inscription, connexion et déconnexion (sessions PHP, `password_hash` / `password_verify`)
 - Publier, consulter, modifier et supprimer ses trajets
-- Rechercher des trajets par ville de départ et d'arrivée
-- Réserver des places (sans dépasser la capacité, pas son propre trajet)
-- Laisser et consulter des avis
+- 
