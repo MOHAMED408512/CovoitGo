@@ -2,13 +2,12 @@
 use covoitgo;
 
 
-insert into users (name , email , phone , password) VALUES
-("Lightning mqueen" ,"lightning@gmail.com" ,"0655667788" , "kachow111"),
-("Brad pitt" ,"braddpitt@gmail.com" , "0688725681" , "brad actor1990"),
-("Jackson storm" , "jacksonstorm@gmail.com", "0672561209" , "fast as storm"),
-("Mohamed harry","sdhmdharrt@gmail.com","0677994455","19751984"),
-("Jacob elordi","jacobelordi@gmail.com","0600990099","melbourne66");
-
+insert into users (name, email, phone, password) VALUES
+('Lightning mqueen', 'lightning@gmail.com',    '0655667788', '$2y$10$qIPjrwv59ZSfp6TZskMxFOl0C.oMzEcf0gSgyCMvqesvHv.oBgL4i'),
+('Brad pitt',        'braddpitt@gmail.com',    '0688725681', '$2y$10$TOTmO5sdYgm6TIkVjr2LIOkViI5NU3CyFqyfZ.jcBXK7hAy1goARy'),
+('Jackson storm',    'jacksonstorm@gmail.com', '0672561209', '$2y$10$wbl87A7gogzjStSpyc7uDeBrj4y/U2ABZvFnpEoRd1JVWWGa/edn2'),
+('Mohamed harry',    'sdhmdharrt@gmail.com',   '0677994455', '$2y$10$sKpBy2y88.ZY8uFiW9/D1uJ9pkBAO01sRm15h71nq6WnychXCHMxy'),
+('Jacob elordi',     'jacobelordi@gmail.com',  '0600990099', '$2y$10$95ReRtBy2MHrv7Et9ujJb.TQ8SxWqy08aM4DR9NVxmqqT9NrfEV/C');
 
 
 INSERT into trips (driver_id, departure_city, arrival_city, trip_date, trip_time, price, seats_total) VALUES

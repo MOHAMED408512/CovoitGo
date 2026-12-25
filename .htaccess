@@ -1,0 +1,7 @@
+# mamnou3: ay 7aja katbda b point (.env, .git)
+RedirectMatch 404 "/\."
+
+# mamnou3: fichiers sql, yml, md w Dockerfile
+<FilesMatch "(\.(sql|yml|md)|^Dockerfile)$">
+    Require all denied
+</FilesMatch>
