@@ -29,7 +29,27 @@ $result = $statementPHPtoSQL->get_result();
     <?php require_once __DIR__ . '/config/header.php'; ?>
 
     <main class="max-w-4xl mx-auto p-6">
+
+
         <h1 class="text-3xl font-bold mb-6">Prochains trajets</h1>
+
+
+
+<?php if (!empty($_SESSION['error'])): ?>
+    <p class="bg-red-100 text-red-700 p-3 rounded mb-4"><?= htmlspecialchars($_SESSION['error']) ?></p>
+    <?php unset($_SESSION['error']); ?>
+<?php endif; ?>
+
+<?php if (!empty($_SESSION['success'])): ?>
+    <p class="bg-green-100 text-green-700 p-3 rounded mb-4"><?= htmlspecialchars($_SESSION['success']) ?></p>
+    <?php unset($_SESSION['success']); ?>
+<?php endif; ?>
+
+
+
+
+
+
 
         <form method="GET" class="flex gap-2 mb-6">
             <input type="text" name="from" placeholder="Départ" class="border p-2 rounded"
@@ -52,6 +72,24 @@ $result = $statementPHPtoSQL->get_result();
                     </h2>
                     <p class="text-gray-500"><?= $trip['trip_date'] ?> à <?= $trip['trip_time'] ?></p>
                     <p class="text-xl font-bold text-blue-600 mt-2"><?= $trip['price'] ?> DH</p>
+
+
+
+                    
+
+
+<?php  if (isset($_SESSION['user_id']) && $_SESSION['user_id'] != $trip['driver_id']): ?>
+    <form action="traitements/reserve_action.php" method="POST" class="mt-3 flex gap-2">
+        <input type="hidden" name="trip_id" value="<?= $trip['id'] ?>">
+        <input type="number" name="seats" min="1" value="1" required class="border p-1 rounded w-16">
+        <button type="submit" class="bg-green-600 text-white px-3 rounded">Réserver</button>
+      </form>
+<?php endif; ?>
+
+
+
+
+
                 </article>
             <?php endwhile; ?>
         </div>

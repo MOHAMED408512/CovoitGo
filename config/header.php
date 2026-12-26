@@ -5,6 +5,8 @@
         <a href="/pages/create_trip.php">Publier un trajet</a>
         <a href="/pages/my_trips.php">Mes trajets</a>
         <a href="/traitements/logout_action.php">Déconnexion</a>
+        <a href="/pages/my_reservations.php">Mes réservations</a>
+        <a href="/pages/received_reservations.php">Réservations reçues</a>
     <?php else: ?>
         <a href="/pages/login.php">Connexion</a>
         <a href="/pages/register.php">Inscription</a>
