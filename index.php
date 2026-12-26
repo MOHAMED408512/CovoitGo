@@ -1,7 +1,20 @@
 <?php
 session_start();
 require_once __DIR__ . '/config/db.php';
-$result = mysqli_query($conn, "SELECT * FROM trips ORDER BY trip_date");
+
+$from = trim($_GET['from'] ?? '');
+$to   = trim($_GET['to'] ?? '');
+
+$fromSearch = '%' . $from . '%';
+$toSearch   = '%' . $to . '%';
+
+$sql = "SELECT * FROM trips
+        WHERE departure_city LIKE ? AND arrival_city LIKE ?
+        ORDER BY trip_date";
+$statementPHPtoSQL = $conn->prepare($sql);
+$statementPHPtoSQL->bind_param("ss", $fromSearch, $toSearch);
+$statementPHPtoSQL->execute();
+$result = $statementPHPtoSQL->get_result();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -13,32 +26,25 @@ $result = mysqli_query($conn, "SELECT * FROM trips ORDER BY trip_date");
 </head>
 <body class="bg-gray-100">
 
+    <?php require_once __DIR__ . '/config/header.php'; ?>
 
-
-
-    <nav class="bg-white shadow p-4 flex gap-4">
-        <a href="index.php" class="font-bold">CovoitGo</a>
-
-        
-        <?php if (isset($_SESSION['user_id'])): ?>
-            <span>Salut, <?= htmlspecialchars($_SESSION['user_name']) ?></span>
-
-            <a href="pages/create_trip.php">Publier un trajet</a>
-            <a href="pages/my_trips.php">Mes trajets</a>
-            <a href="traitements/logout.php">Déconnexion</a>
-        <?php else: ?>
-            <a href="pages/login.php">Connexion</a>
-            <a href="pages/register.php">Inscription</a>
-        <?php endif; ?>
-    </nav>
-
-
-    
     <main class="max-w-4xl mx-auto p-6">
         <h1 class="text-3xl font-bold mb-6">Prochains trajets</h1>
 
+        <form method="GET" class="flex gap-2 mb-6">
+            <input type="text" name="from" placeholder="Départ" class="border p-2 rounded"
+                   value="<?= htmlspecialchars($from) ?>">
+            <input type="text" name="to" placeholder="Arrivée" class="border p-2 rounded"
+                   value="<?= htmlspecialchars($to) ?>">
+            <button type="submit" class="bg-blue-600 text-white px-4 rounded">Rechercher</button>
+        </form>
+
+        <?php if ($result->num_rows == 0): ?>
+            <p>Aucun trajet.</p>
+        <?php endif; ?>
+
         <div class="grid gap-4 md:grid-cols-3">
-            <?php while ($trip = mysqli_fetch_assoc($result)): ?>
+            <?php while ($trip = $result->fetch_assoc()): ?>
                 <article class="bg-white rounded-xl shadow p-4">
                     <h2 class="font-bold">
                         <?= htmlspecialchars($trip['departure_city']) ?> →

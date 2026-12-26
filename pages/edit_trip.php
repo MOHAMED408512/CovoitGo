@@ -1,7 +1,6 @@
 <?php
 session_start();
-require_once '../config/db.php';
-
+require_once __DIR__ . '/../config/db.php';
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
     exit;
@@ -31,6 +30,9 @@ if (!$trip) {
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body class="bg-gray-100">
+
+    <?php require_once __DIR__ . '/../config/header.php'; ?>
+
     <main class="max-w-md mx-auto p-6">
         <a href="my_trips.php" class="text-blue-600 underline">← Mes trajets</a>
         <h1 class="text-2xl font-bold my-4">Modifier le trajet</h1>
