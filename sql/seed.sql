@@ -21,14 +21,14 @@ INSERT into trips (driver_id, departure_city, arrival_city, trip_date, trip_time
 
 
 insert into reservations (trip_id , passenger_id , seats_reserved, status) VALUES
-(1, 2, 1, 'confirmée'),
-(1, 3, 2, 'confirmée'),
+(1, 2, 1, 'confirmee'),
+(1, 3, 2, 'confirmee'),
 (2, 4, 1, 'en_attente'),
-(3, 1, 2, 'confirmée'),
-(3, 5, 1, 'annulée'),
+(3, 1, 2, 'confirmee'),
+(3, 5, 1, 'annulee'),
 (4, 1, 1, 'en_attente'),
-(5, 2, 3, 'confirmée'),
-(6, 1, 2, 'confirmée');
+(5, 2, 3, 'confirmee'),
+(6, 1, 2, 'confirmee');
 
 
 

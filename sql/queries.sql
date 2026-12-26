@@ -39,7 +39,7 @@ group by users.id , users.name;
 
 select trips.id, sum(reservations.seats_reserved) as places.reserves from trips left join reservations 
 on reservations.trip_id = trips.id
-and reservations.status != "annulée"
+and reservations.status != "annulee"
 GROUP BY trips.id;                         -- kol trip bo7do
 
 
