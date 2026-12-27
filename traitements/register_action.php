@@ -37,14 +37,18 @@ if ($statementPHPtoSQL->num_rows > 0) {
     header('Location: ../pages/register.php');
     exit;
 }
-$statementPHPtoSQL>close();
+$statementPHPtoSQL->close();
 
-// 4. Hacher le mot de passe et enregistrer
+//  Hacher le mot de passe et enregistrer
 $hash = password_hash($password, PASSWORD_DEFAULT);
 
 $statementPHPtoSQL = $conn->prepare("INSERT INTO users (name, email, phone, password) VALUES (?, ?, ?, ?)");
 $statementPHPtoSQL->bind_param("ssss", $name, $email, $phone, $hash);
 $statementPHPtoSQL->execute();
 
-header('Location: ../pages/login.php');
+// NEW: dkhel l user direct
+$_SESSION['user_id']   = $conn->insert_id;
+$_SESSION['user_name'] = $name;
+
+header('Location: ../index.php');
 exit;
