@@ -64,6 +64,26 @@ Les mots de passe sont hachés (`password_hash`) en base de données.
 
 ## Fonctionnalités
 
-- Inscription, connexion et déconnexion (sessions PHP, `password_hash` / `password_verify`)
+### Authentification
+- Inscription, connexion et déconnexion (sessions PHP)
+- Mots de passe hachés avec `password_hash` et vérifiés avec `password_verify`
+
+### Trajets
 - Publier, consulter, modifier et supprimer ses trajets
-- 
+- Afficher les prochains trajets
+- Rechercher par ville de départ et d'arrivée
+
+### Réservations
+- Réserver une ou plusieurs places
+- Consulter ses réservations et leur statut
+- Consulter les réservations reçues (conducteur)
+- Confirmer ou annuler une réservation
+- Impossible de réserver son propre trajet, un trajet passé ou plus de places que disponibles
+
+### Avis
+- Noter (1 à 5) et commenter un trajet effectué, avec une réservation confirmée
+- Consulter les avis des passagers
+
+### Sécurité
+- Requêtes préparées pour les données saisies (contre l'injection SQL)
+- `htmlspecialchars` pour l'affichage (contre le XSS)

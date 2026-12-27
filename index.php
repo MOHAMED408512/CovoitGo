@@ -2,20 +2,23 @@
 session_start();
 require_once __DIR__ . '/config/db.php';
 
-$from = trim($_GET['from'] ?? '');
-$to   = trim($_GET['to'] ?? '');
+$from = $_GET['from'] ?? '';
+$to   = $_GET['to'] ?? '';
 
-$fromSearch = '%' . $from . '%';
-$toSearch   = '%' . $to . '%';
-
+// query
 $sql = "SELECT * FROM trips
-        WHERE departure_city LIKE ? AND arrival_city LIKE ?
+        WHERE departure_city LIKE ?
+          AND arrival_city LIKE ?
+          -- AND trip_date >= CURDATE()
         ORDER BY trip_date";
-$statementPHPtoSQL = $conn->prepare($sql);
-$statementPHPtoSQL->bind_param("ss", $fromSearch, $toSearch);
-$statementPHPtoSQL->execute();
-$result = $statementPHPtoSQL->get_result();
+
+$statementPHPtoSQL = $conn->prepare($sql);             // wjjed
+$statementPHPtoSQL->execute(["%$from%", "%$to%"]);     // 3mmer les ? w sift
+$result = $statementPHPtoSQL->get_result();            // jib resultat
 ?>
+
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -35,15 +38,10 @@ $result = $statementPHPtoSQL->get_result();
 
 
 
-<?php if (!empty($_SESSION['error'])): ?>
-    <p class="bg-red-100 text-red-700 p-3 rounded mb-4"><?= htmlspecialchars($_SESSION['error']) ?></p>
-    <?php unset($_SESSION['error']); ?>
-<?php endif; ?>
-
-<?php if (!empty($_SESSION['success'])): ?>
-    <p class="bg-green-100 text-green-700 p-3 rounded mb-4"><?= htmlspecialchars($_SESSION['success']) ?></p>
-    <?php unset($_SESSION['success']); ?>
-<?php endif; ?>
+        <!-- errors filled f traitements/reserve_action -->
+<p class="text-red-600"><?= $_SESSION['error'] ?? '' ?></p>
+<p class="text-green-600 mb-4"><?= $_SESSION['success'] ?? '' ?></p>
+<?php unset($_SESSION['error'], $_SESSION['success']); ?>
 
 
 
