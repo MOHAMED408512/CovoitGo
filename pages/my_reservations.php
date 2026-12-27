@@ -9,18 +9,16 @@ if (!isset($_SESSION['user_id'])) {
 
 $user_id = $_SESSION['user_id'];
 
-
-
-$sql = "SELECT reservations.seats_reserved, reservations.status,
+$sql = "SELECT reservations.id, reservations.seats_reserved, reservations.status,
                trips.departure_city, trips.arrival_city, trips.trip_date, trips.trip_time, trips.price,
-               users.name AS driver_name
+               users.name AS driver_name,
+               reviews.id AS review_id  
         FROM reservations
         INNER JOIN trips ON reservations.trip_id = trips.id
         INNER JOIN users ON trips.driver_id = users.id
+        LEFT JOIN reviews ON reviews.reservation_id = reservations.id  
         WHERE reservations.passenger_id = ?
         ORDER BY trips.trip_date";
-
-
 
 $statementPHPtoSQL = $conn->prepare($sql);
 $statementPHPtoSQL->bind_param("i", $user_id);
@@ -57,6 +55,15 @@ $result = $statementPHPtoSQL->get_result();
                     <p>Conducteur : <?= htmlspecialchars($res['driver_name']) ?></p>
                     <p><?= $res['seats_reserved'] ?> place(s) · <?= $res['price'] ?> DH</p>
                     <p class="mt-2 font-bold">Statut : <?= htmlspecialchars($res['status']) ?></p>
+
+
+                    <?php if ($res['review_id']): ?>
+                        <p class="text-green-600">Avis envoyé ✅</p>
+                    <?php elseif ($res['status'] == 'confirmee' && $res['trip_date'] < date('Y-m-d')): ?>
+                        <a class="text-blue-600 underline" href="create_review.php?reservation_id=<?= $res['id'] ?>">
+                            Laisser un avis
+                        </a>
+                    <?php endif; ?>
                 </article>
             <?php endwhile; ?>
         </div>

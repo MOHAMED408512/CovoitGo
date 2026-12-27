@@ -6,7 +6,6 @@ select * from trips;
 
 -- Afficher les trajets m3a smiyt l-conducteur
 
-
 select trips.id , trips.departure_city , trips.arrival_city , users.name as chiffor from trips
 INNER JOIN users on trips.driver_id = users.id;
 
