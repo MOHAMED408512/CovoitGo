@@ -7,6 +7,7 @@
         <a href="/traitements/logout_action.php">Déconnexion</a>
         <a href="/pages/my_reservations.php">Mes réservations</a>
         <a href="/pages/received_reservations.php">Réservations reçues</a>
+        <a href="/pages/reviews.php">Les avis</a>
     <?php else: ?>
         <a href="/pages/login.php">Connexion</a>
         <a href="/pages/register.php">Inscription</a>

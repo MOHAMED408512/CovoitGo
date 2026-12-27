@@ -11,12 +11,12 @@ insert into users (name, email, phone, password) VALUES
 
 
 INSERT into trips (driver_id, departure_city, arrival_city, trip_date, trip_time, price, seats_total) VALUES
-(1, 'Casablanca', 'Marrakech', '2027-01-10', '08:00:00', 100, 4),
+(1, 'Casablanca', 'Marrakech', '2026-12-10', '08:00:00', 100, 4),
 (1, 'Casablanca', 'Rabat',  '2027-01-12', '17:30:00', 40,  3),
-(2, 'Rabat',      'Tanger', '2027-01-15', '09:00:00', 70,  4),
+(2, 'Rabat',      'Tanger', '2026-12-15', '09:00:00', 70,  4),
 (3, 'Marrakech',  'Safi', '2027-01-18', '10:00:00', 80,  3),
 (4, 'Fes',        'Casablanca','2027-01-20', '07:30:00', 120, 4),
-(5, 'Tanger',     'Casablanca','2027-01-13', '14:00:00', 110, 3);
+(5, 'Tanger',     'Casablanca','2026-12-10', '14:00:00', 110, 3);
 
 
 
@@ -37,3 +37,19 @@ insert into reviews(reservation_id , note, comment) VALUES
 (8, 5, 'Trajet mzyan, conducteur nady'),
 (1, 4, 'Bon voyage, ghir chwiya d trrafic'),
 (4, 3, 'mauvais mauvais !!');
+
+
+
+
+
+
+-- trip 9dim (fat) bach njerrbo les avis
+
+-- INSERT INTO trips (driver_id, departure_city, arrival_city, trip_date, trip_time, price, seats_total)
+-- VALUES (3, 'Safi', 'Rabat', '2026-12-01', '09:00:00', 75, 3);
+
+-- Lightning (user 1) rkeb fih
+
+
+-- INSERT INTO reservations (trip_id, passenger_id, seats_reserved, status)
+-- VALUES (LAST_INSERT_ID(), 1, 1, 'confirmee');
