@@ -2,8 +2,9 @@
 session_start();
 require_once __DIR__ . '/../config/db.php';
 // if it didnt connect return to login
-if (!isset($_SESSION['user_id'])) {
-    header('Location: ../pages/login.php');
+if (!isset($_SESSION['user_id'])) {   // wach user_id kayn f session?
+
+    header('Location: ../pages/login.php'); // no dih l login bx yconnecte
     exit;
 }
 
